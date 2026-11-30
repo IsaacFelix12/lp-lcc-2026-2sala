@@ -3,13 +3,14 @@ package biblioteca.isaacFelix;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Biblioteca {
+public class Biblioteca implements IBiblioteca {
     private List<Livro> livros;
 
     public Biblioteca() {
         this.livros = new ArrayList<>();
     }
-
+    
+    @Override
     public void cadastrarLivro(Livro livro) {
         if (livro == null || livro.getAno() <= 0) {
             throw new IllegalArgumentException("Não é possível cadastrar um livro com ano 0 ou menor.");
@@ -19,7 +20,8 @@ public class Biblioteca {
         }
         livros.add(livro);
     }
-
+    
+    @Override
     public List<Livro> buscaPorTitulo(String titulo) {
         List<Livro> encontrados = new ArrayList<>();
 
@@ -31,7 +33,8 @@ public class Biblioteca {
 
         return encontrados;
     }
-
+    
+    @Override
     public List<Livro> listarTodos() {
         return new ArrayList<>(livros);
     }
