@@ -11,6 +11,12 @@ public class Biblioteca {
     }
 
     public void cadastrarLivro(Livro livro) {
+        if (livro == null || livro.getAno() <= 0) {
+            throw new IllegalArgumentException("Não é possível cadastrar um livro com ano 0 ou menor.");
+        }
+        if (livros.contains(livro)) {
+            throw new IllegalArgumentException("Este livro já está cadastrado na biblioteca!");
+        }
         livros.add(livro);
     }
 
@@ -18,7 +24,7 @@ public class Biblioteca {
         List<Livro> encontrados = new ArrayList<>();
 
         for (Livro livro : livros) {
-            if (livro.getTitulo().equalsIgnoreCase(titulo.trim())) {
+            if (livro.getTitulo().toLowerCase().contains(titulo.toLowerCase())) {
                 encontrados.add(livro);
             }
         }
@@ -26,12 +32,9 @@ public class Biblioteca {
         return encontrados;
     }
 
-    public boolean jaExiste(String titulo) {
-        return !buscaPorTitulo(titulo).isEmpty();
-    }
-
     public List<Livro> listarTodos() {
         return new ArrayList<>(livros);
     }
 
 }
+
