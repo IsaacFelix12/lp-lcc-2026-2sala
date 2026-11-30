@@ -11,12 +11,12 @@ public class Biblioteca implements IBiblioteca {
     }
     
     @Override
-    public void cadastrarLivro(Livro livro) throws LivroJaExiste {
+    public void cadastrarLivro(Livro livro) throws LIvroJaExiste {
         if (livro == null || livro.getAno() <= 0) {
             throw new IllegalArgumentException("Não é possível cadastrar um livro com ano 0 ou menor.");
         }
         if (livros.contains(livro)) {
-            throw new LivroJaExiste("Este livro já está cadastrado na biblioteca!");
+            throw new LIvroJaExiste("Este livro já está cadastrado na biblioteca!");
         }
         livros.add(livro);
     }
