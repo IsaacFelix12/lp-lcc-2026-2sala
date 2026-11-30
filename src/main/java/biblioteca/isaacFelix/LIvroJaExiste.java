@@ -1,7 +1,7 @@
 package biblioteca.isaacFelix;
 
 public class LIvroJaExiste extends Exception {
-  public LivroJaExiste(String mensagem) {
+  public LIvroJaExiste(String mensagem) {
         super(mensagem);
     }
 }
