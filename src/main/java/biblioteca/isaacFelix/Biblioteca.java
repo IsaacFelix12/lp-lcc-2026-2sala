@@ -33,6 +33,32 @@ public class Biblioteca implements IBiblioteca {
 
         return encontrados;
     }
+
+     @Override
+    public List<Livro> buscaPorAutor(String autor) {
+        List<Livro> encontrados = new ArrayList<>();
+
+        for (Livro livro : livros) {
+            if (livro.getAutor().toLowerCase().contains(autor.toLowerCase())) {
+                encontrados.add(livro);
+            }
+        }
+
+        return encontrados;
+    }
+
+    @Override
+    public List<Livro> buscaPorAno(int ano) {
+        List<Livro> encontrados = new ArrayList<>();
+
+        for (Livro livro : livros) {
+            if (livro.getAno() == ano) {
+                encontrados.add(livro);
+            }
+        }
+
+        return encontrados;
+    }
     
     @Override
     public List<Livro> listarTodos() {
