@@ -23,7 +23,7 @@ public class CadastrarLivro {
         try {
             biblioteca.cadastrarLivro(novoLivro);
             System.out.println("Livro cadastrado!");
-        } catch (LivroJaExiste e) {
+        } catch (LIvroJaExiste e) {
             System.out.println("Erro: " + e.getMessage());
         }
     }
