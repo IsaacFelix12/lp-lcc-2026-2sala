@@ -3,7 +3,7 @@ package biblioteca.isaacFelix;
 import java.util.List;
 import java.util.Scanner;
 
-public class Aplicação {
+public class Aplicacao {
 
     public static void main(String[] args) {
         Scanner leitor = new Scanner(System.in);
